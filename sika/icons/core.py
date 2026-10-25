@@ -56,6 +56,24 @@ class IconBuildError(Exception):
     """Raised when an icon cannot be converted into glyph geometry."""
 
 
+def _set_vertical_metrics(info):
+    """Pin every vertical metric table to the em box with no line gap.
+
+    Left unset, ufo2ft adds a default line gap to the hhea and OS/2 win
+    ascents, so renderers that read those tables (FreeType, Windows, and
+    Flutter's ``Icon``) lay out a line box taller above the baseline than the
+    em box and draw every glyph low of centre.
+    """
+    info.openTypeOS2TypoAscender = ASCENDER
+    info.openTypeOS2TypoDescender = DESCENDER
+    info.openTypeOS2TypoLineGap = 0
+    info.openTypeHheaAscender = ASCENDER
+    info.openTypeHheaDescender = DESCENDER
+    info.openTypeHheaLineGap = 0
+    info.openTypeOS2WinAscent = ASCENDER
+    info.openTypeOS2WinDescent = -DESCENDER
+
+
 def compute_placement(width, height, em_scale=DEFAULT_EM_SCALE, units_per_em=UNITS_PER_EM):
     """Return the transform placing a ``width`` x ``height`` viewBox in the em box.
 
@@ -351,6 +369,7 @@ def generate_font_and_dart(
     font.info.unitsPerEm = UNITS_PER_EM
     font.info.ascender = ASCENDER
     font.info.descender = DESCENDER
+    _set_vertical_metrics(font.info)
     font.info.familyName = font_name
 
     print(f"Found {len(svg_files)} SVGs. Generating font '{font_name}'...")

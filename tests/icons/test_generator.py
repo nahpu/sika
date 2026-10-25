@@ -68,3 +68,26 @@ def test_generate_empty_dir(tmp_path):
     
     assert success is False
     assert not output_font.exists()
+
+
+def test_line_box_matches_em_box(dummy_svg_dir, tmp_path):
+    from fontTools.ttLib import TTFont
+
+    from icon_generator.core import ASCENDER, DESCENDER, EM_CENTER
+
+    output_font = tmp_path / "out" / "metrics.ttf"
+    assert generate_font_and_dart(str(dummy_svg_dir), str(output_font), "TestIcons")
+
+    font = TTFont(str(output_font))
+    hhea = font["hhea"]
+    os2 = font["OS/2"]
+    # Renderers centre on whichever table they read, so all three must agree
+    # with the em box that glyphs are centred in.
+    assert (hhea.ascent, hhea.descent, hhea.lineGap) == (ASCENDER, DESCENDER, 0)
+    assert (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap) == (
+        ASCENDER,
+        DESCENDER,
+        0,
+    )
+    assert (os2.usWinAscent, -os2.usWinDescent) == (ASCENDER, DESCENDER)
+    assert (hhea.ascent + hhea.descent) / 2 == EM_CENTER
