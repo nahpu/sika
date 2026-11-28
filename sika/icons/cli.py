@@ -3,6 +3,8 @@
 import argparse
 import sys
 
+from icon_generator.catalog import DEFAULT_OUTPUT as DEFAULT_CATALOG_OUTPUT
+from icon_generator.catalog import CatalogGlyphError, write_catalog_glyphs
 from icon_generator.core import DEFAULT_EM_SCALE, IconBuildError, generate_font_and_dart
 from icon_generator.lint import run_lint
 from icon_generator.specimen import SpecimenError, build_specimen
@@ -85,6 +87,18 @@ def build_parser():
     )
     lint.set_defaults(func=cmd_lint)
 
+    catalog = subparsers.add_parser(
+        "catalog",
+        help="Write the catalog-format SVG glyphs NAHPU ships as assets",
+    )
+    catalog.add_argument(
+        "--output",
+        "-o",
+        default=DEFAULT_CATALOG_OUTPUT,
+        help="Output directory, such as NAHPU's assets/icons/catalog_formats",
+    )
+    catalog.set_defaults(func=cmd_catalog)
+
     return parser
 
 
@@ -146,6 +160,16 @@ def _render_specimen(font_path, **kwargs):
 
 def cmd_lint(args):
     return 0 if run_lint(args.input, args.anatomy) else 1
+
+
+def cmd_catalog(args):
+    try:
+        written = write_catalog_glyphs(args.output)
+    except CatalogGlyphError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    print(f"Wrote {len(written)} catalog glyphs to {args.output}")
+    return 0
 
 
 def main(argv=None):

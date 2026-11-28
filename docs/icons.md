@@ -76,6 +76,25 @@ legibility legitimately change them (a flea in profile shows three legs, not
 six); entries where those differ carry a `note` explaining why. Pass
 `--anatomy PATH` to check against a different manifest.
 
+### Write the catalog-format glyphs
+
+```bash
+uv run python main.py catalog --output ../../Flutter/nahpu/assets/icons/catalog_formats
+```
+
+NAHPU's catalog-format icons are not in the font. They ship as SVG assets, a
+`{format}_filled.svg` and `{format}_outlined.svg` pair per catalog format, and
+are drawn in code in `icon_generator/catalog.py` rather than from `svg/`. The
+shapes follow the catalog-format glyphs on the NAHPU website
+(`src/components/landing/CatalogFormats.astro` in nahpu-docs), fitted to the
+Material 24dp grid: ink inside the 20x20 live area and 2dp strokes. The
+outlined variant is a 2dp ring inside the filled silhouette, with heads, ears
+and beaks kept solid so they don't close up at 24 px. Each file is a single
+filled path.
+
+`paleontology` is drawn ahead of NAHPU's paleontology catalog format. Without
+`--output` the files go to `font-output/catalog_formats/`.
+
 ## Codepoints renumber when the set changes
 
 Codepoints are assigned in **alphabetical filename order** starting at `U+E000`.
@@ -100,8 +119,8 @@ animals rather than failing loudly.
 | Myriapods | `millipede` |
 | Specimen handling | `skull`, `bone`, `vial`, `tag` |
 
-NAHPU's `matchCatFmtToIcon` uses `bird`, `rat`, `frog`, and `beetle` for its
-four `CatalogFmt` values.
+NAHPU's catalog-format icons no longer come from this font; see
+[Write the catalog-format glyphs](#write-the-catalog-format-glyphs).
 
 <details>
 <summary>Full codepoint table</summary>
@@ -238,4 +257,4 @@ uv run pytest
 
 The suite covers glyph placement, the SVG design contract, the compiled glyphs
 (every glyph has contours, plausible bounds, and matches its variant twin), the
-specimen sheet, and the CLI.
+specimen sheet, the catalog-format glyphs, and the CLI.
