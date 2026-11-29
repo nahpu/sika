@@ -49,15 +49,6 @@ class GlyphEntry:
         return f"U+{self.codepoint:04X}"
 
 
-def _require_reportlab():
-    try:
-        import reportlab.pdfgen.canvas  # noqa: F401
-    except ImportError as e:  # pragma: no cover - exercised only without the extra
-        raise SpecimenError(
-            "The specimen sheet needs reportlab. Install it with: uv sync --extra specimen"
-        ) from e
-
-
 def discover_glyphs(font_path):
     """Read the icon glyphs out of a font's cmap, sorted by codepoint.
 
@@ -106,8 +97,6 @@ def build_specimen(
     size_ramp=True,
 ):
     """Render the specimen sheet and return the path it was written to."""
-    _require_reportlab()
-
     glyphs = discover_glyphs(font_path)
     family = family or font_family_name(font_path)
     output_path = output_path or default_output_path(font_path)

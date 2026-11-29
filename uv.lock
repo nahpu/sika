@@ -730,17 +730,13 @@ dependencies = [
     { name = "fonttools" },
     { name = "pillow" },
     { name = "pydantic" },
+    { name = "reportlab" },
     { name = "shapely" },
     { name = "skia-pathops" },
     { name = "svgelements" },
     { name = "tqdm" },
     { name = "ufo2ft" },
     { name = "ufolib2" },
-]
-
-[package.optional-dependencies]
-specimen = [
-    { name = "reportlab" },
 ]
 
 [package.dev-dependencies]
@@ -754,7 +750,7 @@ requires-dist = [
     { name = "fonttools", specifier = ">=4.63.0" },
     { name = "pillow", specifier = ">=12.2.0" },
     { name = "pydantic", specifier = ">=2.0.0" },
-    { name = "reportlab", marker = "extra == 'specimen'", specifier = ">=4.2" },
+    { name = "reportlab", specifier = ">=4.2" },
     { name = "shapely", specifier = ">=2.1.2" },
     { name = "skia-pathops", specifier = ">=0.8.0" },
     { name = "svgelements", specifier = ">=1.9.6" },
@@ -762,7 +758,6 @@ requires-dist = [
     { name = "ufo2ft", specifier = ">=3.7.3" },
     { name = "ufolib2", specifier = ">=0.18.1" },
 ]
-provides-extras = ["specimen"]
 
 [package.metadata.requires-dev]
 dev = [

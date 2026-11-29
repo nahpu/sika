@@ -13,8 +13,6 @@ The NAHPU sources live in `examples/nahpu/icons/`: one outlined and one filled S
 | `sika icons lint` | Check the SVGs against the design contract and `anatomy.toml`. |
 | `sika icons catalog` | Write the catalog-format SVG glyphs NAHPU ships as assets. |
 
-`specimen` needs the optional extra: `uv tool install "sika[specimen]"`.
-
 ## Build the font
 
 ```bash
