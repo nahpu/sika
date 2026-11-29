@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="currentColor" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd">
+  <path d="M 12,5 C 10.5,5 9.5,6 9.5,7.5 C 7.5,8 6.5,9.5 7,11 C 5.5,12 5.5,14 7,15 C 6.5,17 8.5,19.5 10,19 C 11,21 13,21 14,19 C 15.5,19.5 17.5,17 17,15 C 18.5,14 18.5,12 17,11 C 17.5,9.5 16.5,8 14.5,7.5 C 14.5,6 13.5,5 12,5 Z" />
+  <path data-role="detail" fill="none" d="M 8,11.5 C 10.5,12.5 13.5,12.5 16,11.5" />
+  <path data-role="detail" fill="none" d="M 7.5,15 C 10.5,16 13.5,16 16.5,15" />
+  <path data-role="leg" fill="none" d="M 7.5,9.5 L 5,8 L 4,9.5" />
+  <path data-role="leg" fill="none" d="M 7,12.5 L 4.5,12 L 3.5,13.5" />
+  <path data-role="leg" fill="none" d="M 7.5,16 L 5,17 L 4.5,19" />
+  <path data-role="leg" fill="none" d="M 16.5,9.5 L 19,8 L 20,9.5" />
+  <path data-role="leg" fill="none" d="M 17,12.5 L 19.5,12 L 20.5,13.5" />
+  <path data-role="leg" fill="none" d="M 16.5,16 L 19,17 L 19.5,19" />
+  <path data-role="antenna" fill="none" d="M 10.8,5.5 L 9.5,3.5" />
+  <path data-role="antenna" fill="none" d="M 13.2,5.5 L 14.5,3.5" />
+</svg>

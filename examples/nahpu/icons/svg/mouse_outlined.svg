@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round" fill-rule="evenodd">
+  <path d="M 7,16 C 7,12 9.5,9.8 13,9.8 C 16,9.8 18,11.5 18.5,13 L 21,14.2 L 18.5,15.5 C 17.8,18 15.5,19 12,19 C 9,19 7,18 7,16 Z" />
+  <circle data-role="ear" cx="11.5" cy="8.5" r="3" />
+  <circle data-role="eye" fill="currentColor" stroke="none" cx="16.5" cy="12.8" r="0.75" />
+  <path data-role="tail" fill="none" d="M 7.2,16.2 C 5,17.2 3.2,15.8 4,13.5" />
+</svg>
