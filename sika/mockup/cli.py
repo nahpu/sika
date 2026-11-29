@@ -1,5 +1,7 @@
 """`sika mockup`: frame screenshots and compose store listings."""
 
+import os
+
 from sika.mockup.compose import ScreenComposer
 from sika.mockup.config import TEMPLATE_RADII, MockupConfig
 from sika.mockup.editor import ImageEditor
@@ -23,7 +25,9 @@ def add_parser(commands):
         "frame", help="Round corners and add a border to screenshots"
     )
     frame.add_argument("input", help="Input file or directory")
-    frame.add_argument("-o", "--output-dir", default="./output", help="Output directory")
+    frame.add_argument(
+        "-o", "--output-dir", default=os.path.join("output", "mockup"), help="Output directory"
+    )
     frame.add_argument(
         "-f", "--format", choices=["png", "webp"], default="png", help="Export format"
     )
@@ -54,7 +58,9 @@ def add_parser(commands):
         help="Compose store screenshots, layers, and a manifest from a layout spec",
     )
     compose.add_argument("spec", help="Layout spec JSON file")
-    compose.add_argument("-o", "--output-dir", default="./output", help="Output directory")
+    compose.add_argument(
+        "-o", "--output-dir", default=os.path.join("output", "mockup"), help="Output directory"
+    )
     compose.add_argument("--only", nargs="+", default=None, help="Screen ids to compose")
     compose.set_defaults(func=run_compose)
 

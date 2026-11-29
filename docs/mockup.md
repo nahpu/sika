@@ -15,13 +15,13 @@ The NAHPU layout specs live in `examples/nahpu/_layouts/`.
 ## Frame screenshots
 
 ```bash
-sika mockup frame ./images -t blur -s 40 -f webp -o ./dist
+sika mockup frame ./images -t blur -s 40 -f webp
 ```
 
 | Option | Description | Default |
 | :--- | :--- | :--- |
 | `INPUT` | An image or a directory of images. | |
-| `-o`, `--output-dir` | Output directory. | `./output` |
+| `-o`, `--output-dir` | Output directory. | `output/mockup` |
 | `-f`, `--format` | `png` or `webp`. | `png` |
 | `-t`, `--border-type` | `color` or `blur` (frosted glass). | `color` |
 | `-s`, `--border-size` | Border width in pixels. | `0` |
@@ -32,7 +32,7 @@ sika mockup frame ./images -t blur -s 40 -f webp -o ./dist
 ## Compose store screenshots
 
 ```bash
-sika mockup compose examples/nahpu/_layouts/iphone.json -o ./build/iphone
+sika mockup compose examples/nahpu/_layouts/iphone.json -o output/mockup/iphone
 ```
 
 Compose writes a flattened preview per screen to `previews/`, each layer as a canvas-sized PNG to `layers/`, and a `manifest.json` describing the stack. Use `--only` with screen ids to compose a subset. It warns when the canvas matches no size App Store Connect accepts.
@@ -76,7 +76,7 @@ A layout spec describes each screenshot as stacked elements over a gradient back
 ## Build Photoshop masters (macOS)
 
 ```bash
-sika mockup photoshop ./build/iphone/manifest.json --psd-dir ./masters --png-dir ./screenshots
+sika mockup photoshop output/mockup/iphone/manifest.json --psd-dir output/mockup/masters --png-dir output/mockup/screenshots
 ```
 
 Each device becomes a group with `Shadow`, `Glass mat`, `Screen shape`, and a `Screenshot` smart object, so a new capture can be swapped in. Captions are editable text layers; install the font for Photoshop first. The command drives `Adobe Photoshop 2026` through AppleScript; pass `--app` for another version.

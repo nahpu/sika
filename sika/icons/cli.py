@@ -1,6 +1,7 @@
 """`sika icons`: build the icon font from SVG sources and review the result."""
 
 import argparse
+import os
 import sys
 
 from sika.icons.catalog import DEFAULT_OUTPUT as DEFAULT_CATALOG_OUTPUT
@@ -10,7 +11,7 @@ from sika.icons.lint import run_lint
 from sika.icons.specimen import SpecimenError, build_specimen
 
 DEFAULT_INPUT = "svg"
-DEFAULT_OUTPUT = "font-output/nahpu_font.ttf"
+DEFAULT_OUTPUT = os.path.join("output", "icons", "nahpu_font.ttf")
 DEFAULT_FONT_NAME = "NahpuIcons"
 
 

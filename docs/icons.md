@@ -16,13 +16,13 @@ The NAHPU sources live in `examples/nahpu/icons/`: one outlined and one filled S
 ## Build the font
 
 ```bash
-sika icons build -i examples/nahpu/icons/svg -o font-output/nahpu_font.ttf --specimen
+sika icons build -i examples/nahpu/icons/svg --specimen
 ```
 
 | Option | Description | Default |
 | :--- | :--- | :--- |
 | `-i`, `--input` | Directory of SVG files. | `svg` |
-| `-o`, `--output` | Output TTF path. | `font-output/nahpu_font.ttf` |
+| `-o`, `--output` | Output TTF path. | `output/icons/nahpu_font.ttf` |
 | `-f`, `--font-name` | Font family name. | `NahpuIcons` |
 | `-w`, `--weight` | Override every stroke width. | each SVG's own |
 | `--em-scale` | Optical size multiplier inside the em box. | `1.15` |
@@ -34,7 +34,7 @@ Codepoints are assigned from `U+E000` in alphabetical filename order, so adding 
 ## Review the specimen
 
 ```bash
-sika icons specimen font-output/nahpu_font.ttf
+sika icons specimen output/icons/nahpu_font.ttf
 ```
 
 Check each icon on the size-ramp pages. An icon whose counters close up or whose strokes merge at 16 pt is not finished. Use `--no-size-ramp`, `--columns`, `--glyph-size`, and `--page-size a4` to change the sheet.
@@ -53,7 +53,7 @@ Lint checks the canvas, root attributes, unsupported SVG constructs, ink staying
 sika icons catalog -o ../nahpu/assets/icons/catalog_formats
 ```
 
-These glyphs are drawn in code (`sika/icons/catalog.py`), not from the SVG sources. Each catalog format gets a `{format}_filled.svg` and `{format}_outlined.svg` on the Material 24dp grid. Without `-o` they go to `font-output/catalog_formats/`.
+These glyphs are drawn in code (`sika/icons/catalog.py`), not from the SVG sources. Each catalog format gets a `{format}_filled.svg` and `{format}_outlined.svg` on the Material 24dp grid. Without `-o` they go to `output/icons/catalog_formats/`.
 
 ## Add an icon
 

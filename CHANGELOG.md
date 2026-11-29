@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `sika mockup frame` replaces the flag-only `appstore-mockup INPUT` call.
 
 ### Changed
+- Every command writes under `output/` by default: `output/icons/` for the font, specimen, and catalog glyphs, and `output/mockup/` for screenshots.
 - `sika icons lint` reads `anatomy.toml` from the parent of the input directory by default.
 - The legacy flag-only `nahpu-icons --input ...` call is removed; use `sika icons build`.
 
@@ -28,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `compose` warns when a canvas matches no App Store screenshot, product page header, or search results size.
 
 ### Changed
+- Every command writes under `output/` by default: `output/icons/` for the font, specimen, and catalog glyphs, and `output/mockup/` for screenshots.
 - Screenshots with an embedded colour profile are converted to sRGB when composed.
 
 ## appstore-mockup [0.1.0] - 2026-06-11

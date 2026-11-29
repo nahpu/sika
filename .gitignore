@@ -225,8 +225,7 @@ __marimo__/
 # macOS
 .DS_Store
 
-# Generated output
-font-output/
+# Generated output (sika writes everything under output/ by default)
 data/
 results/
 output/

@@ -22,7 +22,7 @@ STROKE = 2.0
 #: Counters smaller than this close up at 24px, so they are filled in.
 MIN_HOLE_AREA = 3.0
 LIVE_AREA = (2.0, 22.0)
-DEFAULT_OUTPUT = "font-output/catalog_formats"
+DEFAULT_OUTPUT = Path("output", "icons", "catalog_formats")
 
 
 class CatalogGlyphError(Exception):
