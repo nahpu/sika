@@ -1,0 +1,84 @@
+{
+  "canvas": {
+    "width": 3840,
+    "height": 1646
+  },
+  "background": {
+    "direction": "to-bottom-right",
+    "stops": [
+      {
+        "color": "#BCE6D5",
+        "position": 0
+      },
+      {
+        "color": "#E2F4EC",
+        "position": 0.5
+      },
+      {
+        "color": "#F8FAE1",
+        "position": 1
+      }
+    ]
+  },
+  "fonts": {
+    "headline": {
+      "postscript_name": "Merriweather-Bold",
+      "file": "/Users/hhandika/Codes/Flutter/nahpu/assets/fonts/Merriweather-Bold.ttf"
+    }
+  },
+  "source_dir": "/Users/hhandika/Codes/Websites/nahpu-docs/src/assets/images/app-screenshots/usage",
+  "screens": [
+    {
+      "id": "header",
+      "elements": [
+        {
+          "type": "device",
+          "name": "iPad, specimen record",
+          "source_dir": "/Users/hhandika/Codes/Websites/nahpu-docs/src/assets/images/app-screenshots/usage",
+          "image": "specimens-large.webp",
+          "radius": 54,
+          "crop": [
+            0,
+            60,
+            0,
+            0
+          ],
+          "cx": 0.47,
+          "cy": 0.5,
+          "max_width": 0.6,
+          "max_height": 0.8,
+          "retouch": [
+            {
+              "box": [
+                2345,
+                1590,
+                2420,
+                1668
+              ],
+              "color": "#7E817E",
+              "tolerance": 72,
+              "grow": 2
+            }
+          ]
+        },
+        {
+          "type": "device",
+          "name": "iPhone, specimen parts",
+          "source_dir": "/Users/hhandika/Codes/Websites/nahpu-docs/src/assets/images/app-screenshots/usage",
+          "image": "specimens-small-2.webp",
+          "radius": 150,
+          "crop": [
+            0,
+            175,
+            0,
+            0
+          ],
+          "cx": 0.665,
+          "cy": 0.56,
+          "max_width": 0.3,
+          "max_height": 0.78
+        }
+      ]
+    }
+  ]
+}
