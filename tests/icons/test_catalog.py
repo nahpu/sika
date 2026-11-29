@@ -3,8 +3,8 @@ import re
 import pytest
 from shapely.geometry import Polygon
 
-from icon_generator.catalog import GLYPHS, CatalogGlyphError, to_svg, write_catalog_glyphs
-from icon_generator.cli import main
+from sika.cli import main as sika_main
+from sika.icons.catalog import GLYPHS, CatalogGlyphError, to_svg, write_catalog_glyphs
 
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
 
@@ -55,6 +55,6 @@ def test_ink_outside_the_live_area_fails():
 
 
 def test_cli_writes_the_glyphs(tmp_path, capsys):
-    assert main(["catalog", "--output", str(tmp_path)]) == 0
+    assert sika_main(["icons", "catalog", "--output", str(tmp_path)]) == 0
     assert len(list(tmp_path.glob("*.svg"))) == 2 * len(GLYPHS)
     assert "Wrote" in capsys.readouterr().out

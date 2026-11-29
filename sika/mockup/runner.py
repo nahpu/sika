@@ -1,8 +1,11 @@
 import os
+
 from PIL import Image, UnidentifiedImageError
-from appstore_mockup.config import MockupConfig, template_radius
-from appstore_mockup.editor import ImageEditor
-from appstore_mockup.exporter import ImageExporter
+
+from sika.mockup.config import MockupConfig, template_radius
+from sika.mockup.editor import ImageEditor
+from sika.mockup.exporter import ImageExporter
+
 
 class BatchRunner:
     def __init__(self, config: MockupConfig, editor: ImageEditor, exporter: ImageExporter):
@@ -20,7 +23,7 @@ class BatchRunner:
             image = Image.open(file_path).convert("RGBA")
         except UnidentifiedImageError:
             return None
-        except Exception as e:
+        except Exception:
             return None
 
         radius = self._calculate_radius(image.width)
@@ -30,7 +33,9 @@ class BatchRunner:
         if self.config.border_type == "blur":
             image = self.editor.apply_glass_border(image, self.config.border_size, radius)
         else:
-            image = self.editor.apply_color_border(image, self.config.border_size, self.config.border_color, radius)
+            image = self.editor.apply_color_border(
+                image, self.config.border_size, self.config.border_color, radius
+            )
 
         filename = os.path.basename(file_path)
         name, _ = os.path.splitext(filename)
@@ -56,6 +61,7 @@ class BatchRunner:
             return
 
         from concurrent.futures import ThreadPoolExecutor, as_completed
+
         from tqdm import tqdm
 
         with ThreadPoolExecutor() as executor:

@@ -1,7 +1,7 @@
 import pytest
 
-from appstore_mockup.config import template_radius
-from appstore_mockup.stores import asset_kind, check_canvas
+from sika.mockup.config import template_radius
+from sika.mockup.stores import asset_kind, check_canvas
 
 
 @pytest.mark.parametrize(

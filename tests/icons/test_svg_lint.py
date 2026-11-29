@@ -5,11 +5,18 @@ import os
 
 import pytest
 
-from icon_generator.lint import COUNTED_ROLES, lint_directory, lint_file, load_anatomy
+from sika.icons.lint import (
+    COUNTED_ROLES,
+    default_anatomy_path,
+    lint_directory,
+    lint_file,
+    load_anatomy,
+)
 
-SVG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "svg")
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SVG_DIR = os.path.join(REPO, "examples", "nahpu", "icons", "svg")
 SVG_FILES = sorted(glob.glob(os.path.join(SVG_DIR, "*.svg")))
-ANATOMY = load_anatomy()
+ANATOMY = load_anatomy(default_anatomy_path(SVG_DIR))
 
 
 def test_the_icon_set_is_not_empty():

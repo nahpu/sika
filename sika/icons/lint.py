@@ -60,9 +60,8 @@ KNOWN_ROLES = {"leg", "wing", "antenna", "eye", "ear", "tail", "head", "detail"}
 COUNTED_ROLES = ("legs", "antennae", "wings")
 ROLE_FOR_FIELD = {"legs": "leg", "antennae": "antenna", "wings": "wing"}
 
-DEFAULT_ANATOMY_PATH = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "anatomy.toml"
-)
+#: The manifest is looked up beside the SVG directory unless a path is given.
+ANATOMY_FILENAME = "anatomy.toml"
 
 SHAPE_TYPES = (
     svgelements.Path,
@@ -123,9 +122,13 @@ def check_elements(root, errors):
                 errors.append(f"<{tag}> uses the forbidden attribute {_local(attr)}")
 
 
-def load_anatomy(path=None):
+def default_anatomy_path(input_dir):
+    """Return the ``anatomy.toml`` next to ``input_dir``, in its parent directory."""
+    return os.path.join(os.path.dirname(os.path.abspath(input_dir)), ANATOMY_FILENAME)
+
+
+def load_anatomy(path):
     """Read the limb-count manifest keyed by family name."""
-    path = path or DEFAULT_ANATOMY_PATH
     with open(path, "rb") as f:
         return tomllib.load(f)
 
@@ -276,11 +279,11 @@ def lint_directory(input_dir, anatomy=None):
     """Lint every SVG in ``input_dir``.
 
     Returns ``(results, pairing_errors)`` where ``results`` maps each file path to
-    its ``(errors, warnings)`` tuple. ``anatomy`` defaults to the checked-in
-    manifest; pass an explicit dict to override it.
+    its ``(errors, warnings)`` tuple. ``anatomy`` defaults to the manifest beside
+    ``input_dir``; pass an explicit dict to override it.
     """
     if anatomy is None:
-        anatomy = load_anatomy()
+        anatomy = load_anatomy(default_anatomy_path(input_dir))
 
     svg_files = sorted(glob.glob(os.path.join(input_dir, "*.svg")))
     results = {path: lint_file(path, anatomy) for path in svg_files}
@@ -337,7 +340,7 @@ def run_lint(input_dir, anatomy_path=None):
         return False
 
     try:
-        anatomy = load_anatomy(anatomy_path)
+        anatomy = load_anatomy(anatomy_path or default_anatomy_path(input_dir))
     except OSError as e:
         print(f"Error: could not read the anatomy manifest: {e}")
         return False

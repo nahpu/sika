@@ -6,11 +6,11 @@ import os
 import pytest
 from fontTools.ttLib import TTFont
 
-from icon_generator.core import PUA_START, UNITS_PER_EM, generate_font_and_dart
-from icon_generator.lint import FILLED_SUFFIX, OUTLINED_SUFFIX
+from sika.icons.core import PUA_START, UNITS_PER_EM, generate_font_and_dart
+from sika.icons.lint import FILLED_SUFFIX, OUTLINED_SUFFIX
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SVG_DIR = os.path.join(REPO, "svg")
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SVG_DIR = os.path.join(REPO, "examples", "nahpu", "icons", "svg")
 
 #: A glyph smaller than this has collapsed into a hairline or gone missing.
 MIN_EXTENT = 300

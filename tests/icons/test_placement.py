@@ -1,6 +1,6 @@
 import pytest
 
-from icon_generator.core import (
+from sika.icons.core import (
     DEFAULT_EM_SCALE,
     EM_CENTER,
     UNITS_PER_EM,

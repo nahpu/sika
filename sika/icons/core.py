@@ -21,7 +21,7 @@ from shapely.geometry import LineString, Polygon
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
-from icon_generator.naming import to_dart_name, to_snake_case
+from sika.icons.naming import to_dart_name, to_snake_case
 
 UNITS_PER_EM = 1000
 ASCENDER = 800
@@ -314,7 +314,7 @@ def generate_dart_class(mappings, font_name, output_path):
     dart_code = [
         "// GENERATED CODE - EDIT WITH CAUTION!!!",
         "",
-        "// See https://github.com/nahpu/nahpu-icon-generator for more information.",
+        "// See https://github.com/nahpu/sika for more information.",
         "// Use the repo to generate more icons and update here.",
         "",
         "import 'package:flutter/widgets.dart';",

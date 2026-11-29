@@ -1,7 +1,7 @@
 # NAHPU icon design contract
 
-Every SVG in `svg/` follows the rules below. The mechanical ones are enforced by
-`uv run python main.py lint`; the rest are judgement calls that the specimen
+Every SVG in `examples/nahpu/icons/svg/` follows the rules below. The mechanical ones are enforced by
+`sika icons lint`; the rest are judgement calls that the specimen
 sheet is there to check.
 
 ## Canvas and grid
@@ -111,7 +111,7 @@ gill, a rib, a shell rim, a wing strut.
 
 NAHPU is a natural-history app, so the icons are read by people who know what
 the animals look like. `anatomy.toml` records how many legs, antennae and wings
-each family draws, and `main.py lint` verifies it against the sources.
+each family draws, and `sika icons lint` verifies it against the sources.
 
 The counts are of **drawn elements**, not of the animal's real anatomy, because
 the two diverge for three legitimate reasons:
@@ -201,8 +201,8 @@ mark:
 3. Add a `[{family}]` entry to `anatomy.toml` with the legs, antennae and wings
    the mark draws, plus a `note` if any of those counts is not what the animal
    actually has.
-4. `uv run python main.py lint`
-5. `uv run python main.py build --specimen`
+4. `sika icons lint`
+5. `sika icons build --specimen`
 6. Open the specimen sheet and check the icon on the size-ramp pages. If it is a
    smudge at 16 pt, it is not finished.
 7. Commit both SVGs and `anatomy.toml` together.

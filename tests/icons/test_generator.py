@@ -1,6 +1,6 @@
 import pytest
 
-from icon_generator.core import generate_font_and_dart, get_svg_dimensions
+from sika.icons.core import generate_font_and_dart, get_svg_dimensions
 
 
 @pytest.fixture
@@ -73,7 +73,7 @@ def test_generate_empty_dir(tmp_path):
 def test_line_box_matches_em_box(dummy_svg_dir, tmp_path):
     from fontTools.ttLib import TTFont
 
-    from icon_generator.core import ASCENDER, DESCENDER, EM_CENTER
+    from sika.icons.core import ASCENDER, DESCENDER, EM_CENTER
 
     output_font = tmp_path / "out" / "metrics.ttf"
     assert generate_font_and_dart(str(dummy_svg_dir), str(output_font), "TestIcons")

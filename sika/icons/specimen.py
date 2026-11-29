@@ -11,7 +11,7 @@ from datetime import date
 
 from fontTools.ttLib import TTFont
 
-from icon_generator.naming import to_dart_name
+from sika.icons.naming import to_dart_name
 
 #: Point sizes shown on the size-ramp pages, smallest first.
 RAMP_SIZES = (12, 16, 20, 24, 32, 48)

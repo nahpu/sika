@@ -1,5 +1,5 @@
 // Builds layered Photoshop masters and flattened PNG exports from an
-// appstore-mockup compose manifest. `appstore-mockup photoshop` runs it and
+// `sika mockup compose` manifest. `sika mockup photoshop` runs it and
 // passes the path of a job file as the first script argument.
 
 var JOB_PATH = arguments[0];
@@ -12,7 +12,7 @@ function readJson(path) {
   }
   var text = file.read();
   file.close();
-  // ExtendScript predates JSON; the manifest is written by appstore-mockup.
+  // ExtendScript predates JSON; the manifest is written by sika.
   return eval("(" + text + ")");
 }
 

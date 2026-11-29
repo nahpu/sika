@@ -1,10 +1,13 @@
 import os
+
 import pytest
 from PIL import Image
-from appstore_mockup.runner import BatchRunner
-from appstore_mockup.editor import ImageEditor
-from appstore_mockup.exporter import ImageExporter
-from appstore_mockup.config import MockupConfig
+
+from sika.mockup.config import MockupConfig
+from sika.mockup.editor import ImageEditor
+from sika.mockup.exporter import ImageExporter
+from sika.mockup.runner import BatchRunner
+
 
 @pytest.fixture
 def temp_workspace(tmp_path):

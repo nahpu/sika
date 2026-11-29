@@ -221,3 +221,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# Generated output
+font-output/
+data/
+results/
+output/
+
+# Font formats
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.eot
+*.pfb
+*.pfm
+
+# Image formats
+*.png
+*.webp
+*.jpeg
+*.jpg
+
+# Scratch directory
+scratch/
+
+# node
+node_modules/
+package-lock.json
+package.json

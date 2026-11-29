@@ -1,6 +1,4 @@
-import pytest
-
-from icon_generator.cli import main, normalize_argv
+from sika.cli import main as sika_main
 
 SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"\n'
@@ -11,21 +9,8 @@ SVG = (
 )
 
 
-@pytest.mark.parametrize(
-    ("argv", "expected"),
-    [
-        ([], ["build"]),
-        (["--input", "svg"], ["build", "--input", "svg"]),
-        (["-i", "svg", "-o", "a.ttf"], ["build", "-i", "svg", "-o", "a.ttf"]),
-        (["--output=a.ttf"], ["build", "--output=a.ttf"]),
-        (["build", "-i", "svg"], ["build", "-i", "svg"]),
-        (["specimen", "a.ttf"], ["specimen", "a.ttf"]),
-        (["lint"], ["lint"]),
-        (["--help"], ["--help"]),
-    ],
-)
-def test_legacy_invocations_still_reach_build(argv, expected):
-    assert normalize_argv(argv) == expected
+def main(argv):
+    return sika_main(["icons", *argv])
 
 
 def _fixture_anatomy(tmp_path, family="alpha"):

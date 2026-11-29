@@ -20,8 +20,8 @@ from PIL import (
     ImageFont,
 )
 
-from appstore_mockup.config import template_radius
-from appstore_mockup.layout import (
+from sika.mockup.config import template_radius
+from sika.mockup.layout import (
     DeviceElement,
     Element,
     ImageElement,
@@ -127,7 +127,9 @@ class ScreenComposer:
         bands = [index.point([color[band] for color in colors]) for band in range(3)]
         return Image.merge("RGB", bands).convert("RGBA")
 
-    def device_box(self, element: DeviceElement | ImageElement, source_size: tuple[int, int]) -> Region:
+    def device_box(
+        self, element: DeviceElement | ImageElement, source_size: tuple[int, int]
+    ) -> Region:
         """Where a source of the given size lands on the canvas: x, y, width, height."""
         max_width = element.max_width * self.size[0]
         max_height = element.max_height * self.size[1]
@@ -371,12 +373,12 @@ class ScreenComposer:
         if position <= stops[0].position:
             return colors[0]
         for (start, end), (low, high) in zip(
-            zip(stops, stops[1:]), zip(colors, colors[1:])
+            zip(stops, stops[1:], strict=False), zip(colors, colors[1:], strict=False), strict=False
         ):
             if position <= end.position:
                 span = end.position - start.position
                 fraction = 0 if span == 0 else (position - start.position) / span
-                return tuple(round(a + (b - a) * fraction) for a, b in zip(low, high))
+                return tuple(round(a + (b - a) * fraction) for a, b in zip(low, high, strict=False))
         return colors[-1]
 
     def _save_layer(self, path: Path, name: str, image: Image.Image) -> dict:
@@ -403,7 +405,8 @@ def retouch_stroke(image: Image.Image, retouch: Retouch) -> Image.Image:
         (x, y)
         for x in range(width)
         for y in range(height)
-        if max(abs(a - b) for a, b in zip(pixels[x, y][:3], target)) <= retouch.tolerance
+        if max(abs(a - b) for a, b in zip(pixels[x, y][:3], target, strict=False))
+        <= retouch.tolerance
     }
     for _ in range(retouch.grow):
         stroke |= {

@@ -1,5 +1,6 @@
 from PIL import Image, ImageDraw, ImageFilter
 
+
 class ImageEditor:
     @staticmethod
     def _create_rounded_mask(size: tuple[int, int], radius: int) -> Image.Image:
@@ -16,7 +17,9 @@ class ImageEditor:
         rounded_image.putalpha(mask)
         return rounded_image
 
-    def apply_color_border(self, image: Image.Image, border_size: int, color: str, radius: int) -> Image.Image:
+    def apply_color_border(
+        self, image: Image.Image, border_size: int, color: str, radius: int
+    ) -> Image.Image:
         if border_size <= 0:
             return image
         

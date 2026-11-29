@@ -1,0 +1,56 @@
+[project]
+name = "sika"
+version = "0.1.0"
+description = "System for Iconography and Kit Assembly: design tools for app and store artwork."
+readme = "README.md"
+authors = [
+    { name = "Heru Handika" }
+]
+license = { text = "MIT License" }
+requires-python = ">=3.12"
+dependencies = [
+    "fonttools>=4.63.0",
+    "pillow>=12.2.0",
+    "pydantic>=2.0.0",
+    "shapely>=2.1.2",
+    "skia-pathops>=0.8.0",
+    "svgelements>=1.9.6",
+    "tqdm>=4.68.2",
+    "ufo2ft>=3.7.3",
+    "ufolib2>=0.18.1",
+]
+
+[project.optional-dependencies]
+specimen = [
+    "reportlab>=4.2",
+]
+
+[project.scripts]
+sika = "sika.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "ruff>=0.14.0",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sika*"]
+
+[tool.setuptools.package-data]
+"sika.mockup" = ["jsx/*.jsx"]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

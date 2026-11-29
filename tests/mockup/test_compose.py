@@ -4,10 +4,10 @@ import pytest
 from PIL import Image
 from pydantic import ValidationError
 
-from appstore_mockup.cli import parse_args, parse_compose_args, parse_photoshop_args
-from appstore_mockup.compose import ScreenComposer, retouch_stroke
-from appstore_mockup.layout import LayoutSpec, Retouch
-from appstore_mockup.photoshop import PhotoshopBuilder
+from sika.cli import build_parser
+from sika.mockup.compose import ScreenComposer, retouch_stroke
+from sika.mockup.layout import LayoutSpec, Retouch
+from sika.mockup.photoshop import PhotoshopBuilder
 
 
 def make_spec(tmp_path, **overrides) -> dict:
@@ -193,11 +193,15 @@ def test_element_source_dir_overrides_spec_source_dir(tmp_path):
     assert loaded.image_path(image) == tmp_path / "screens" / "logo.png"
 
 
-def test_subcommand_parsers_leave_legacy_usage_intact():
-    assert parse_args(["shot.png", "--template", "ipad"]).template == "ipad"
-    compose = parse_compose_args(["spec.json", "--only", "01", "02"])
+def test_mockup_subcommands_parse():
+    parser = build_parser()
+    frame = parser.parse_args(["mockup", "frame", "shot.png", "--template", "ipad"])
+    assert frame.template == "ipad"
+    compose = parser.parse_args(["mockup", "compose", "spec.json", "--only", "01", "02"])
     assert compose.only == ["01", "02"]
-    photoshop = parse_photoshop_args(["manifest.json", "--psd-dir", "psd", "--png-dir", "png"])
+    photoshop = parser.parse_args(
+        ["mockup", "photoshop", "manifest.json", "--psd-dir", "psd", "--png-dir", "png"]
+    )
     assert photoshop.psd_dir == "psd"
 
 

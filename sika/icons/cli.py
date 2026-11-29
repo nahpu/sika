@@ -1,29 +1,27 @@
-"""Command line interface for the NAHPU icon font pipeline."""
+"""`sika icons`: build the icon font from SVG sources and review the result."""
 
 import argparse
 import sys
 
-from icon_generator.catalog import DEFAULT_OUTPUT as DEFAULT_CATALOG_OUTPUT
-from icon_generator.catalog import CatalogGlyphError, write_catalog_glyphs
-from icon_generator.core import DEFAULT_EM_SCALE, IconBuildError, generate_font_and_dart
-from icon_generator.lint import run_lint
-from icon_generator.specimen import SpecimenError, build_specimen
-
-#: Flags the pre-subcommand CLI accepted. Seeing one first means an old-style call.
-LEGACY_FLAGS = {"-i", "--input", "-o", "--output", "-f", "--font-name", "-w", "--weight"}
-PASSTHROUGH = {"-h", "--help", "--version"}
+from sika.icons.catalog import DEFAULT_OUTPUT as DEFAULT_CATALOG_OUTPUT
+from sika.icons.catalog import CatalogGlyphError, write_catalog_glyphs
+from sika.icons.core import DEFAULT_EM_SCALE, IconBuildError, generate_font_and_dart
+from sika.icons.lint import run_lint
+from sika.icons.specimen import SpecimenError, build_specimen
 
 DEFAULT_INPUT = "svg"
 DEFAULT_OUTPUT = "font-output/nahpu_font.ttf"
 DEFAULT_FONT_NAME = "NahpuIcons"
 
 
-def build_parser():
-    parser = argparse.ArgumentParser(
-        prog="nahpu-icons",
-        description="Build the NAHPU icon font from SVG sources and review the result.",
+def add_parser(commands):
+    """Register ``icons`` and its subcommands on the top-level ``sika`` parser."""
+    parser = commands.add_parser(
+        "icons",
+        help="Build the icon font and Dart bindings from SVG sources",
+        description="Build the icon font from SVG sources and review the result.",
     )
-    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers = parser.add_subparsers(dest="icons_command", required=True)
 
     build = subparsers.add_parser("build", help="Build the TTF font and Dart class from SVGs")
     build.add_argument("--input", "-i", default=DEFAULT_INPUT, help="Directory of SVG files")
@@ -83,7 +81,7 @@ def build_parser():
         "--anatomy",
         "-a",
         default=None,
-        help="Limb-count manifest to check against (default: the repo's anatomy.toml)",
+        help="Limb-count manifest (default: anatomy.toml beside the input directory)",
     )
     lint.set_defaults(func=cmd_lint)
 
@@ -100,18 +98,6 @@ def build_parser():
     catalog.set_defaults(func=cmd_catalog)
 
     return parser
-
-
-def normalize_argv(argv):
-    """Accept the pre-subcommand invocation by defaulting to ``build``."""
-    if not argv:
-        return ["build"]
-    first = argv[0]
-    if first in PASSTHROUGH:
-        return list(argv)
-    if first.split("=", 1)[0] in LEGACY_FLAGS:
-        return ["build", *argv]
-    return list(argv)
 
 
 def cmd_build(args):
@@ -171,9 +157,3 @@ def cmd_catalog(args):
     print(f"Wrote {len(written)} catalog glyphs to {args.output}")
     return 0
 
-
-def main(argv=None):
-    argv = sys.argv[1:] if argv is None else list(argv)
-    parser = build_parser()
-    args = parser.parse_args(normalize_argv(argv))
-    return args.func(args)

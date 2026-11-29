@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `sika` CLI that combines nahpu-icon-generator (`sika icons`) and appstore-mockup (`sika mockup`), with both histories kept.
+- `sika mockup frame` replaces the flag-only `appstore-mockup INPUT` call.
+
+### Changed
+- `sika icons lint` reads `anatomy.toml` from the parent of the input directory by default.
+- The legacy flag-only `nahpu-icons --input ...` call is removed; use `sika icons build`.
+
+## appstore-mockup [Unreleased]
+
+### Added
 - `compose` subcommand that builds store screenshots from a JSON layout spec: gradient backgrounds, frosted glass device frames with drop shadows, captions, and plain images.
 - Compose writes flattened previews, per-layer PNGs, and a layer manifest.
 - `retouch` option that paints out a stroke of one colour, such as the iPad screenshot-gesture mark.
@@ -20,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Screenshots with an embedded colour profile are converted to sRGB when composed.
 
-## [0.1.0] - 2026-06-11
+## appstore-mockup [0.1.0] - 2026-06-11
 
 ### Added
 - Initial release of the `appstore-mockup` CLI tool to PyPI.

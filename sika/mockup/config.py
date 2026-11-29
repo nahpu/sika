@@ -1,5 +1,6 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
-from typing import Optional, Literal
 
 Template = Literal["ios", "duo", "duo-outer", "ipad", "macos", "android", "pc"]
 
@@ -24,5 +25,5 @@ class MockupConfig(BaseModel):
     border_type: Literal["color", "blur"] = "color"
     border_size: int = Field(default=0, ge=0)
     border_color: str = "#FFFFFF"
-    radius: Optional[int] = Field(default=None, ge=0)
+    radius: int | None = Field(default=None, ge=0)
     template: Template = "ios"

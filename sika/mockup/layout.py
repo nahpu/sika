@@ -7,11 +7,11 @@ showcase keeps its proportions on a store canvas.
 """
 
 from pathlib import Path
-from typing import Annotated, Literal, Union
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from appstore_mockup.config import Template
+from sika.mockup.config import Template
 
 
 class Canvas(BaseModel):
@@ -119,7 +119,7 @@ class ImageElement(BaseModel):
 
 
 Element = Annotated[
-    Union[TextElement, DeviceElement, ImageElement], Field(discriminator="type")
+    TextElement | DeviceElement | ImageElement, Field(discriminator="type")
 ]
 
 

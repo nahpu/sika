@@ -1,7 +1,7 @@
 import pytest
 
-from icon_generator.core import PUA_START, generate_font_and_dart
-from icon_generator.specimen import (
+from sika.icons.core import PUA_START, generate_font_and_dart
+from sika.icons.specimen import (
     SpecimenError,
     default_output_path,
     discover_glyphs,
@@ -53,7 +53,7 @@ def test_default_output_path_sits_next_to_the_font(tiny_font):
 
 def test_build_specimen_writes_a_pdf(tiny_font, tmp_path):
     pytest.importorskip("reportlab")
-    from icon_generator.specimen import build_specimen
+    from sika.icons.specimen import build_specimen
 
     output = tmp_path / "sheet.pdf"
     assert build_specimen(str(tiny_font), str(output)) == str(output)
@@ -65,7 +65,7 @@ def test_build_specimen_writes_a_pdf(tiny_font, tmp_path):
 
 def test_build_specimen_without_the_size_ramp_is_shorter(tiny_font, tmp_path):
     pytest.importorskip("reportlab")
-    from icon_generator.specimen import build_specimen
+    from sika.icons.specimen import build_specimen
 
     with_ramp = tmp_path / "with.pdf"
     without_ramp = tmp_path / "without.pdf"

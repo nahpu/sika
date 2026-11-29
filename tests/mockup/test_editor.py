@@ -1,6 +1,8 @@
 import pytest
 from PIL import Image
-from appstore_mockup.editor import ImageEditor
+
+from sika.mockup.editor import ImageEditor
+
 
 @pytest.fixture
 def sample_image():
