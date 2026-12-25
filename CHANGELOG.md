@@ -2,21 +2,22 @@
 
 ## Unreleased
 
-- Use `sika icons build` for icon fonts and Flutter bindings, and `sika mockup frame` for screenshots. These replace the standalone commands.
-- Icon builds now default to `output/icons/` and framed or composed screenshots to `output/mockup/`.
+- `sika icons build` and `sika mockup frame` replace the standalone icon and screenshot tools.
+- By default, `sika` saves icon builds to `output/icons/` and framed or composed screenshots to `output/mockup/`.
 
 ### Icons
 
 - The default icon scale is now `0.93`. Use `--em-scale 1.15` to keep the previous size.
-- `sika icons lint` looks for `anatomy.toml` in the input directory’s parent.
+- `sika icons lint` looks for `anatomy.toml` in the parent of the input directory.
 
 ### Mockups
 
-- `sika mockup frame` adds `ipad`, `duo`, and `duo-outer` templates.
-- `sika mockup compose` builds store screenshots from JSON layouts and exports previews, PNG layers, and a manifest.
-- Layouts support retouching and per-element source directories. Compose converts profiled images to sRGB and flags unrecognized App Store sizes.
-- `sika mockup photoshop` exports layered PSDs with editable captions and flattened PNGs on macOS.
+- `sika mockup frame` now supports the `ipad`, `duo`, and `duo-outer` templates.
+- `sika mockup compose` creates store screenshots from JSON layouts and exports previews, PNG layers, and a manifest.
+- Layouts support retouching and separate source directories for individual elements.
+- `sika mockup compose` converts images with embedded color profiles to sRGB and flags canvas sizes the App Store does not recognize.
+- On macOS, `sika mockup photoshop` exports layered PSD files with editable captions and flattened PNG previews.
 
 ## Earlier release
 
-The standalone screenshot tool was transferred from `appstore-mockup` 0.1.0 (now archieved) on 2026-06-11 with batch framing and transparent PNG and WebP exports.
+The screenshot tool came from the now-archived `appstore-mockup` project. Version 0.1.0, released on 2026-06-11, supported batch framing and transparent PNG and WebP exports.
