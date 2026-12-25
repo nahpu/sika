@@ -21,7 +21,7 @@ MARGIN = 36.0
 LABEL_FONT = "Helvetica"
 MONO_FONT = "Courier"
 #: How far a glyph reaches above and below its baseline, as a fraction of the
-#: point size. Icons overshoot the em box (see core.DEFAULT_EM_SCALE), so these
+#: point size. Icons are scaled inside the em box (see core.DEFAULT_EM_SCALE), so these
 #: are the real ink extents rather than the nominal ascender and descender.
 GLYPH_TOP_RATIO = 0.88
 GLYPH_BOTTOM_RATIO = 0.28

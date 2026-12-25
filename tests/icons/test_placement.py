@@ -9,12 +9,8 @@ from sika.icons.core import (
 )
 
 
-def test_matches_the_original_hardcoded_transform():
-    """The 24x24 placement must not move when it is derived from the viewBox.
-
-    Before this was computed, the vertical offset was the literal
-    ``300 + 500 * 1.15``. Every shipped icon depends on that number.
-    """
+def test_24_unit_viewbox_placement():
+    """Every shipped icon depends on the placement of the 24x24 viewBox."""
     scale = (UNITS_PER_EM / 24) * DEFAULT_EM_SCALE
     expected = (scale, 0.0, 0.0, -scale, (1000 - 24 * scale) / 2, 300 + 500 * DEFAULT_EM_SCALE)
     assert tuple(compute_placement(24, 24)) == pytest.approx(expected)
@@ -42,7 +38,14 @@ def test_y_axis_is_flipped():
     assert top[1] > bottom[1]
 
 
-def test_em_scale_controls_the_overshoot():
+def test_default_scale_matches_material_ink_size():
+    """A full 20-unit live area paints close to Material's 18 to 20 units."""
+    transform = compute_placement(24, 24)
+    left, right = (transform.transformPoint((x, 12))[0] for x in (2, 22))
+    assert 18 <= (right - left) / UNITS_PER_EM * 24 <= 20
+
+
+def test_em_scale_of_one_fills_the_em_box():
     unscaled = compute_placement(24, 24, em_scale=1.0)
     corners = [unscaled.transformPoint(p) for p in ((0, 0), (24, 24))]
     ys = sorted(p[1] for p in corners)

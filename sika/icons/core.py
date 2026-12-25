@@ -28,8 +28,9 @@ ASCENDER = 800
 DESCENDER = -200
 #: Vertical centre of the em box; glyphs are centred on it.
 EM_CENTER = (ASCENDER + DESCENDER) / 2
-#: Icons are scaled past the em box to match the optical size of Material Symbols.
-DEFAULT_EM_SCALE = 1.15
+#: Sources fill the 20-unit live area, but most Material icons paint about 18 of
+#: 24 units. This draws the ink at 18.6 units, so both sets match side by side.
+DEFAULT_EM_SCALE = 0.93
 #: First Unicode Private Use Area codepoint.
 PUA_START = 0xE000
 

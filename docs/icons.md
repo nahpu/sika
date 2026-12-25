@@ -25,7 +25,7 @@ sika icons build -i examples/nahpu/icons/svg --specimen
 | `-o`, `--output` | Output TTF path. | `output/icons/nahpu_font.ttf` |
 | `-f`, `--font-name` | Font family name. | `NahpuIcons` |
 | `-w`, `--weight` | Override every stroke width. | each SVG's own |
-| `--em-scale` | Optical size multiplier inside the em box. | `1.15` |
+| `--em-scale` | Optical size multiplier inside the em box. The default matches Material icons. | `0.93` |
 | `--keep-going` | Warn instead of failing when an icon has no geometry. | off |
 | `--specimen` | Also render the specimen sheet. | off |
 

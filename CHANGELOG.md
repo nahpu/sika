@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Every command writes under `output/` by default: `output/icons/` for the font, specimen, and catalog glyphs, and `output/mockup/` for screenshots.
+- Icons are built at the size of Material icons: `--em-scale` defaults to `0.93` instead of `1.15`. Pass `--em-scale 1.15` to keep the earlier size.
 - `sika icons lint` reads `anatomy.toml` from the parent of the input directory by default.
 - The legacy flag-only `nahpu-icons --input ...` call is removed; use `sika icons build`.
 
